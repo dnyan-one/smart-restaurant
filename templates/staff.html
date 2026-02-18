@@ -1,0 +1,19 @@
+<h2>Staff Panel</h2>
+
+<ul>
+{% for item in menu %}
+<li>
+{{ item[1] }} - ₹{{ item[2] }} - Stock: {{ item[3] }}
+<form action="/order/{{ item[0] }}" method="POST">
+    <select name="payment">
+        <option>Cash</option>
+        <option>UPI</option>
+        <option>Card</option>
+    </select>
+    <button>Order</button>
+</form>
+</li>
+{% endfor %}
+</ul>
+
+<a href="/logout">Logout</a>

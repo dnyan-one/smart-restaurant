@@ -1,0 +1,20 @@
+<h2>Admin Panel</h2>
+
+<h3>Add Menu Item</h3>
+<form method="POST">
+    Name: <input name="name">
+    Price: <input name="price">
+    Stock: <input name="stock">
+    <button>Add</button>
+</form>
+
+<h3>Menu List</h3>
+<ul>
+{% for item in menu %}
+<li>{{ item[1] }} - ₹{{ item[2] }} - Stock: {{ item[3] }}</li>
+{% endfor %}
+</ul>
+
+<a href="/dashboard">Dashboard</a>
+<br>
+<a href="/logout">Logout</a>
